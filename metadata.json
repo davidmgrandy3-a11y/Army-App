@@ -1,0 +1,6 @@
+{
+  "name": "Service Guide",
+  "description": "An independent educational guide to U.S. Army benefits, total compensation, life on a military base, an interactive day-in-the-life narrative simulator, and post-service veteran transition.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

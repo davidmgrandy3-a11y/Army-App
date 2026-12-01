@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">Service Guide</string>
+    <string name="nav_benefits">Benefits</string>
+    <string name="nav_day_sim">Day Sim</string>
+    <string name="nav_base_life">Base Life</string>
+    <string name="nav_after_service">After Service</string>
+    <string name="disclaimer_short">Independent educational guide — not affiliated with the U.S. Army or DoD.</string>
+    <string name="disclaimer_title">About Service Guide</string>
+    <string name="disclaimer_body">Service Guide is an independent educational resource designed to help prospective recruits, families, and students understand U.S. Army benefits, daily garrison life, base living, and veteran transition programs.\n\nThis app is not affiliated with, endorsed by, or officially connected to the U.S. Army, the Department of Defense, or the Department of Veterans Affairs. Pay tables, BAH estimates, and benefit amounts are illustrative educational figures and change annually—always verify current eligibility with official government sources.</string>
+    <string name="cd_info_button">About this independent educational guide</string>
+    <string name="cd_hero_benefits">Illustration of a sunlit garrison campus representing military service benefits</string>
+    <string name="cd_hero_day_sim">Illustration of soldiers jogging on a dawn running track during physical training</string>
+    <string name="cd_hero_base_life">Illustration of a tree-lined military base neighborhood and community recreation center</string>
+    <string name="cd_hero_after_service">Illustration of a sunlit university quad and skyline representing civilian life after service</string>
+    <string name="cd_bookmark_add">Save benefit</string>
+    <string name="cd_bookmark_remove">Remove saved benefit</string>
+    <string name="cd_close_dialog">Close dialog</string>
+    <string name="cd_purpose_info">Inspect military purpose and personal benefit</string>
+    <string name="action_close">Close</string>
+    <string name="action_got_it">Got It</string>
+</resources>
