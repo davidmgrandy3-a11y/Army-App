@@ -22,7 +22,20 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Generate upload keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore my-upload-key.jks \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -alias upload \
+            -storepass android123 \
+            -keypass android123 \
+            -dname "CN=Android, OU=Mobile, O=App, L=City, ST=State, C=US"
+
       - name: Build release AAB
+        env:
+          STORE_PASSWORD: android123
+          KEY_PASSWORD: android123
         run: gradle bundleRelease
 
       - name: Upload AAB artifact
