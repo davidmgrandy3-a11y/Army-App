@@ -32,14 +32,24 @@ jobs:
             -keypass android123 \
             -dname "CN=Android, OU=Mobile, O=App, L=City, ST=State, C=US"
 
+      - name: Export upload certificate PEM
+        run: |
+          keytool -export -rfc \
+            -keystore my-upload-key.jks \
+            -alias upload \
+            -storepass android123 \
+            -file upload_certificate.pem
+
       - name: Build release AAB
         env:
           STORE_PASSWORD: android123
           KEY_PASSWORD: android123
         run: gradle bundleRelease
 
-      - name: Upload AAB artifact
+      - name: Upload AAB and certificate
         uses: actions/upload-artifact@v4
         with:
           name: app-release-aab
-          path: app/build/outputs/bundle/release/*.aab
+          path: |
+            app/build/outputs/bundle/release/*.aab
+            upload_certificate.pem
