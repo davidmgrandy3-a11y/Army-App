@@ -31,6 +31,6 @@
   <p>We may update this Privacy Policy from time to time. Any updates will be posted on this page with a revised effective date.</p>
 
   <h2>6. Contact Us</h2>
-  <p>If you have questions about this Privacy Policy, contact the developer at: <strong>[Insert Support Email Address]</strong></p>
+  <p>If you have questions about this Privacy Policy, contact the developer at: <strong>[davidmgrandy3@gmail.com]</strong></p>
 </body>
 </html>
