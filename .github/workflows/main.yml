@@ -1,34 +1,48 @@
-name: Generate Permanent Signing Key
+name: Build Signed Android App Bundle
 
 on:
+  push:
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
-  generate-key:
+  build:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Generate keystore and certificate
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Decode upload keystore from Secrets
         run: |
-          keytool -genkeypair -v \
+          echo "${{ secrets.SIGNING_KEY }}" | base64 --decode > my-upload-key.jks
+
+      - name: Build release AAB
+        env:
+          STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: gradle bundleRelease
+
+      - name: Sign AAB with saved upload key
+        run: |
+          jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 \
             -keystore my-upload-key.jks \
-            -keyalg RSA -keysize 2048 -validity 10000 \
-            -alias "${{ secrets.ALIAS }}" \
             -storepass "${{ secrets.KEY_STORE_PASSWORD }}" \
             -keypass "${{ secrets.KEY_PASSWORD }}" \
-            -dname "CN=David Grandy, OU=Mobile, O=ServiceGuide, L=Mobile, S=AL, C=US"
+            app/build/outputs/bundle/release/app-release.aab \
+            "${{ secrets.ALIAS }}"
 
-          keytool -export -rfc \
-            -keystore my-upload-key.jks \
-            -alias "${{ secrets.ALIAS }}" \
-            -storepass "${{ secrets.KEY_STORE_PASSWORD }}" \
-            -file upload_certificate.pem
-
-          base64 -w 0 my-upload-key.jks > signing_key_base64.txt
-
-      - name: Upload keystore files
+      - name: Upload signed AAB artifact
         uses: actions/upload-artifact@v4
         with:
-          name: permanent-signing-key
-          path: |
-            signing_key_base64.txt
-            upload_certificate.pem
+          name: app-release-aab
+          path: app/build/outputs/bundle/release/app-release.aab
