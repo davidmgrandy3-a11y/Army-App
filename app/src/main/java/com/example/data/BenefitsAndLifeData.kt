@@ -23,6 +23,15 @@ object BenefitsAndLifeData {
             monthlyBahDependents = 1790
         ),
         PayGradeOption(
+            code = "E-2",
+            title = "Private Second Class",
+            typicalYears = "1–2 yrs",
+            monthlyBasePay = 2697,
+            monthlyBas = 466,
+            monthlyBahSingle = 1480,
+            monthlyBahDependents = 1920
+        ),
+        PayGradeOption(
             code = "E-3",
             title = "Private First Class",
             typicalYears = "1–2 yrs",
@@ -92,9 +101,9 @@ object BenefitsAndLifeData {
             realWorldValue = "Because housing, meals, and healthcare are covered separately, your taxable base pay has dramatically higher take-home purchasing power than an identical civilian salary.",
             keyHighlights = listOf(
                 "Paid reliably on the 1st and 15th of every month via direct deposit.",
-                "Automatic longevity pay bumps at 2, 3, 4, 6, and 8+ years of service.",
+                "Automatic longevity pay bumps at 2, 4, 6, 8, and 10+ years of service.",
                 "Special pays available for Airborne, Foreign Language, Aviation, Cyber, and Combat zones.",
-                "Enlistment bonuses can reach up to $50,000 for high-demand MOS specialties."
+                "Enlistment bonuses can reach up to $50,000 for high-demand MOS specialties. As well as Student Loan Repayment Programs"
             ),
             proTip = "Compare 'Regular Military Compensation (RMC)' rather than base pay alone—tax-free allowances often add 25–40% in equivalent civilian earnings.",
             iconType = GuideIconType.PAY
