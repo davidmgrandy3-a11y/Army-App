@@ -2,6 +2,7 @@ package com.example.ui
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -30,6 +31,7 @@ import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -52,6 +54,7 @@ import com.example.ui.components.AboutDisclaimerDialog
 import com.example.ui.screens.AfterServiceScreen
 import com.example.ui.screens.BaseLifeScreen
 import com.example.ui.screens.BenefitsScreen
+import com.example.ui.screens.CreditsScreen
 import com.example.ui.screens.DaySimulatorScreen
 import com.example.viewmodel.ServiceGuideViewModel
 
@@ -59,6 +62,7 @@ const val ROUTE_BENEFITS = "benefits"
 const val ROUTE_DAY_SIM = "day_sim"
 const val ROUTE_BASE_LIFE = "base_life"
 const val ROUTE_AFTER_SERVICE = "after_service"
+const val ROUTE_CREDITS = "credits"
 
 private data class GuideDestination(
     val route: String,
@@ -149,6 +153,20 @@ fun ServiceGuideApp(
                         }
                     },
                     actions = {
+                        TextButton(
+                            onClick = {
+                                navController.navigate(ROUTE_CREDITS) {
+                                    launchSingleTop = true
+                                }
+                            },
+                            contentPadding = PaddingValues(horizontal = 8.dp),
+                            modifier = Modifier.testTag("top_bar_credits_button")
+                        ) {
+                            Text(
+                                text = "Credits",
+                                style = MaterialTheme.typography.labelLarge
+                            )
+                        }
                         IconButton(
                             onClick = { viewModel.setAboutDialogVisible(true) },
                             modifier = Modifier.testTag("top_bar_about_button")
@@ -280,6 +298,11 @@ fun ServiceGuideApp(
                             onSelectCareerMos = viewModel::selectCareerMos,
                             onOpenVeteranBenefit = viewModel::openVeteranBenefit,
                             onCloseVeteranBenefit = viewModel::closeVeteranBenefit
+                        )
+                    }
+                    composable(ROUTE_CREDITS) {
+                        CreditsScreen(
+                            onBack = { navController.popBackStack() }
                         )
                     }
                 }
