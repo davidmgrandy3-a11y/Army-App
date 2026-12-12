@@ -100,16 +100,16 @@ fun AfterServiceScreen(
                 EditorialHeroBanner(
                     imageRes = R.drawable.img_after_service,
                     contentDescription = stringResource(R.string.cd_hero_after_service),
-                    eyebrow = "Transition & Veteran Life",
-                    trailingBadge = "LIFELONG BENEFITS",
-                    title = "What to Expect After",
-                    subtitle = "How SkillBridge, GI Bill degrees, VA Home Loans, and career translation launch your civilian chapter."
+                    eyebrow = "Transition",
+                    trailingBadge = "AFTER SERVICE",
+                    title = "Life After Service",
+                    subtitle = "SkillBridge, GI Bill college funding, VA Home Loans, and civilian career translation."
                 )
             }
 
             item(key = "roadmap_header") {
                 SectionHeader(
-                    eyebrow = "18-Month Countdown",
+                    eyebrow = "Timeline",
                     title = "Transition Roadmap",
                     trailingText = "Tap steps"
                 )
@@ -128,9 +128,9 @@ fun AfterServiceScreen(
 
             item(key = "vet_benefits_header") {
                 SectionHeader(
-                    eyebrow = "Earned for Life",
-                    title = "Post-Service Veteran Benefits",
-                    trailingText = "${BenefitsAndLifeData.veteranBenefits.size} pillars"
+                    eyebrow = "Earned Benefits",
+                    title = "Veteran Benefits",
+                    trailingText = "${BenefitsAndLifeData.veteranBenefits.size} items"
                 )
             }
 
@@ -146,8 +146,8 @@ fun AfterServiceScreen(
 
             item(key = "career_decoder_header") {
                 SectionHeader(
-                    eyebrow = "MOS to Civilian Career",
-                    title = "Army-to-Civilian Decoder",
+                    eyebrow = "Career Translation",
+                    title = "MOS to Civilian Roles",
                     trailingText = "6 sample tracks"
                 )
             }
@@ -382,7 +382,7 @@ private fun CareerDecoderCard(
     ) {
         Column(modifier = Modifier.padding(18.dp)) {
             Text(
-                text = "SELECT AN ARMY SPECIALTY (MOS)",
+                text = "SELECT MOS",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.secondary
             )
@@ -504,7 +504,7 @@ private fun CareerDecoderCard(
                             Spacer(modifier = Modifier.width(8.dp))
                             Column {
                                 Text(
-                                    text = "RESUME TRANSLATION TIP",
+                                    text = "RESUME NOTE",
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onTertiaryContainer
                                 )
@@ -543,7 +543,7 @@ private fun HonestTransitionCard() {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "HONEST TRANSITION REALITIES",
+                    text = "THINGS TO KNOW",
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSecondaryContainer
@@ -551,15 +551,15 @@ private fun HonestTransitionCard() {
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "What Veterans Wish They Knew Sooner",
+                text = "Common Transition Surprises",
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Spacer(modifier = Modifier.height(8.dp))
             val tips = listOf(
-                "Culture shock goes both ways: civilian workplaces move with more ambiguity and less direct feedback—patience and curiosity go a long way.",
-                "Don't isolate: build new camaraderie quickly through Student Veterans of America (SVA), Team RWB, Team Rubicon, or local alumni chapters.",
-                "Financial cushion: VA housing stipends pay in arrears (at the end of each month of classes), so keep 3 months of expenses saved before ETS."
+                "Culture shock goes both ways. Civilian jobs often have looser structure and less direct feedback, so give yourself time to adjust.",
+                "Stay connected. Look up Student Veterans of America (SVA), Team RWB, Team Rubicon, or local alumni groups so you do not lose that sense of community.",
+                "Keep a cash buffer. GI Bill housing stipends pay at the end of each month of classes, so save about 3 months of expenses before ETS."
             )
             tips.forEach { tip ->
                 Row(
@@ -673,7 +673,7 @@ private fun VeteranBenefitSheetContent(
                 Spacer(modifier = Modifier.width(10.dp))
                 Column {
                     Text(
-                        text = "VETERAN PRO TIP",
+                        text = "NOTE",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onTertiaryContainer
                     )
