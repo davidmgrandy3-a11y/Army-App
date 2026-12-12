@@ -1,7 +1,6 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -98,10 +97,10 @@ fun BenefitsScreen(
                 EditorialHeroBanner(
                     imageRes = R.drawable.img_hero_benefits,
                     contentDescription = stringResource(R.string.cd_hero_benefits),
-                    eyebrow = "U.S. Army Field Guide",
-                    trailingBadge = "10 CORE BENEFITS",
-                    title = "Total Benefits & Pay",
-                    subtitle = "Explore base pay, tax-free housing, $0 healthcare, GI Bill college funding, and retirement."
+                    eyebrow = "U.S. Army Guide",
+                    trailingBadge = "10 BENEFITS",
+                    title = "Pay & Benefits",
+                    subtitle = "Base pay, housing allowances, TRICARE healthcare, GI Bill education, and retirement."
                 )
             }
 
@@ -122,18 +121,18 @@ fun BenefitsScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "INTERACTIVE SIMULATION",
+                                text = "DAILY SCHEDULE",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.secondaryContainer
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = "Experience a Typical Day on Base",
+                                text = "Walk Through a Day on Post",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
-                                text = "Walk 06:00 PT, DFAC chow hall & unit tasks with Purpose & Benefit pop-ups.",
+                                text = "See 06:00 PT, the DFAC, motor pool tasks, and off-duty life hour by hour.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.88f)
                             )
@@ -167,8 +166,8 @@ fun BenefitsScreen(
 
             item(key = "benefits_header") {
                 SectionHeader(
-                    eyebrow = "Benefit Explorer",
-                    title = "Complete Benefits Directory",
+                    eyebrow = "Benefits Directory",
+                    title = "All Benefits",
                     trailingText = "${uiState.filteredBenefits.size} items"
                 )
             }
@@ -234,7 +233,7 @@ fun BenefitsScreen(
                             )
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
-                                text = "Tap the bookmark icon on any Army benefit to build your personal comparison checklist.",
+                                text = "Tap the bookmark icon on any benefit to save it to your list.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -296,7 +295,8 @@ private fun CompensationEstimatorCard(
 ) {
     val breakdown = uiState.compensationBreakdown
     val grade = uiState.selectedPayGrade
-    val canChooseBarracks = !uiState.hasDependents && !grade.isOfficer && grade.code in setOf("E-1", "E-2", "E-3", "E-4")
+    val canChooseBarracks = !uiState.hasDependents && !grade.isOfficer &&
+        grade.code in setOf("E-1", "E-2", "E-3", "E-4")
 
     Card(
         shape = MaterialTheme.shapes.large,
@@ -314,7 +314,7 @@ private fun CompensationEstimatorCard(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "TOTAL COMPENSATION ESTIMATOR",
+                        text = "PAY & ALLOWANCE ESTIMATOR",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.secondary
                     )
@@ -338,7 +338,7 @@ private fun CompensationEstimatorCard(
                         horizontalAlignment = Alignment.End
                     ) {
                         Text(
-                            text = "CIVILIAN EQUIV.",
+                            text = "EST. CIVILIAN EQUIV.",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSecondaryContainer
                         )
@@ -445,7 +445,7 @@ private fun CompensationEstimatorCard(
                         color = CompensationSegmentColors.basePay
                     ),
                     BarSegment(
-                        label = if (breakdown.isBarracksHousing) "On-Base Barracks Value (Zero Rent)" else "Tax-Free Housing (BAH Estimate)",
+                        label = if (breakdown.isBarracksHousing) "On-Base Barracks Value ($0 Rent)" else "Tax-Free Housing (BAH Estimate)",
                         amount = breakdown.monthlyHousingValue,
                         color = CompensationSegmentColors.housing
                     ),
@@ -469,7 +469,7 @@ private fun CompensationEstimatorCard(
 
             Spacer(modifier = Modifier.height(10.dp))
             Text(
-                text = "Illustrative educational estimate combining monthly pay, average CONUS BAH, and imputed value of $0-deductible healthcare & education perks.",
+                text = "Rough estimate combining base pay, average U.S. BAH, and estimated medical/education value. Actual BAH varies by ZIP code.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -653,7 +653,7 @@ private fun BenefitDetailSheetContent(
         ) {
             Column(modifier = Modifier.padding(14.dp)) {
                 Text(
-                    text = "REAL-WORLD IMPACT · ${benefit.headlineMetric.uppercase()}",
+                    text = "HOW THIS ADDS UP · ${benefit.headlineMetric.uppercase()}",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSecondaryContainer
                 )
@@ -727,7 +727,7 @@ private fun BenefitDetailSheetContent(
                 Spacer(modifier = Modifier.width(10.dp))
                 Column {
                     Text(
-                        text = "INSIDER PRO TIP",
+                        text = "NOTE",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onTertiaryContainer
                     )
