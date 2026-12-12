@@ -11,7 +11,6 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -112,14 +111,14 @@ fun DaySimulatorScreen(
                 EditorialHeroBanner(
                     imageRes = R.drawable.img_day_simulator,
                     contentDescription = stringResource(R.string.cd_hero_day_sim),
-                    eyebrow = "Interactive Narrative Module",
+                    eyebrow = "Garrison Schedule",
                     trailingBadge = if (simState.isDebriefVisible) {
                         "DAY COMPLETE"
                     } else {
                         "${simState.currentChapter.militaryTime} HRS"
                     },
                     title = "A Typical Day on Base",
-                    subtitle = "Step through 06:00 PT, DFAC chow hall, and daily unit tasks—tap Purpose & Benefit pop-ups at every stop."
+                    subtitle = "Follow a standard garrison day from 06:00 PT to off-duty hours, with quick notes at each stop."
                 )
             }
 
@@ -200,12 +199,12 @@ private fun MosTrackSelectorRow(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "CHOOSE YOUR ARMY ROLE (MOS)",
+                text = "SELECT MOS",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.secondary
             )
             Text(
-                text = "Tailors daily unit tasks",
+                text = "Updates job tasks",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -270,7 +269,7 @@ private fun TacticalClockTimeline(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = "24-HR GARRISON TIMELINE",
+                        text = "DAILY SCHEDULE",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -359,7 +358,7 @@ private fun SoldierReadinessHud(simState: DaySimState) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "SOLDIER READINESS PROFILE",
+                    text = "DAILY FOCUS",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -368,7 +367,7 @@ private fun SoldierReadinessHud(simState: DaySimState) {
                     shape = RoundedCornerShape(50)
                 ) {
                     Text(
-                        text = "Pop-Ups Read: ${simState.inspectedPopupIds.size}/${simState.totalPopupCount}",
+                        text = "Notes Read: ${simState.inspectedPopupIds.size}/${simState.totalPopupCount}",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
                         modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp)
@@ -478,7 +477,6 @@ private fun ActiveChapterCard(
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(18.dp)) {
-            // Chapter Header
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
@@ -500,7 +498,7 @@ private fun ActiveChapterCard(
                 Spacer(modifier = Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "ACTIVITY ${chapter.stepNumber} OF 7 · ${chapter.timeRangeLabel}",
+                        text = "STOP ${chapter.stepNumber} OF 7 · ${chapter.timeRangeLabel}",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.secondary
                     )
@@ -514,7 +512,6 @@ private fun ActiveChapterCard(
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            // Location pill
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
                     imageVector = Icons.Rounded.Place,
@@ -533,14 +530,12 @@ private fun ActiveChapterCard(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // Narrative body
             Text(
                 text = chapter.sceneNarrative,
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurface
             )
 
-            // MOS-tailored note
             val mosFlavor = chapter.mosFlavorByTrack[selectedTrack]
             if (mosFlavor != null) {
                 Spacer(modifier = Modifier.height(12.dp))
@@ -555,7 +550,7 @@ private fun ActiveChapterCard(
                 ) {
                     Column(modifier = Modifier.padding(12.dp)) {
                         Text(
-                            text = "${selectedTrack.code} ${selectedTrack.title.uppercase()} PERSPECTIVE",
+                            text = "${selectedTrack.code} ${selectedTrack.title.uppercase()}",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.primary
                         )
@@ -571,7 +566,6 @@ private fun ActiveChapterCard(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Informative Purpose & Benefit Pop-Up Triggers
             Surface(
                 color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f),
                 shape = MaterialTheme.shapes.medium,
@@ -591,7 +585,7 @@ private fun ActiveChapterCard(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = "PURPOSE & BENEFIT POP-UPS (TAP TO LEARN)",
+                            text = "QUICK INFO (TAP TO READ)",
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSecondaryContainer
@@ -673,15 +667,14 @@ private fun ActiveChapterCard(
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Interactive Narrative Decision Section
             Text(
-                text = "YOUR MOVE AT ${chapter.militaryTime} HRS",
+                text = "AT ${chapter.militaryTime} HRS",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.primary
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "How do you approach this part of the day?",
+                text = "Pick an option:",
                 style = MaterialTheme.typography.titleMedium
             )
             Spacer(modifier = Modifier.height(10.dp))
@@ -791,7 +784,7 @@ private fun ActiveChapterCard(
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Text(
-                                        text = "OUTCOME",
+                                        text = "RESULT",
                                         style = MaterialTheme.typography.labelSmall,
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.onTertiaryContainer
@@ -838,9 +831,9 @@ private fun ActiveChapterCard(
                         ) {
                             Text(
                                 text = if (isLastChapter) {
-                                    "Complete Day & View Debrief"
+                                    "Finish Day & View Summary"
                                 } else {
-                                    "Continue to Next Hour"
+                                    "Next Stop"
                                 },
                                 style = MaterialTheme.typography.labelLarge
                             )
@@ -944,7 +937,7 @@ private fun ActivityInfoPopupDialog(
                 ) {
                     Column(modifier = Modifier.padding(14.dp)) {
                         Text(
-                            text = "WHY THE ARMY DOES THIS (PURPOSE)",
+                            text = "WHY IT MATTERS",
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary
@@ -975,7 +968,7 @@ private fun ActivityInfoPopupDialog(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = "HOW IT BENEFITS YOU",
+                                text = "WHAT YOU GET",
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer
@@ -1010,7 +1003,7 @@ private fun ActivityInfoPopupDialog(
                         Spacer(modifier = Modifier.width(8.dp))
                         Column {
                             Text(
-                                text = "INSIDER FIELD TIP",
+                                text = "NOTE",
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onTertiaryContainer
@@ -1082,12 +1075,12 @@ private fun EndOfDayDebriefCard(
                 Spacer(modifier = Modifier.width(12.dp))
                 Column {
                     Text(
-                        text = "21:30 HRS · END-OF-DAY DEBRIEF",
+                        text = "21:30 HRS · DAY SUMMARY",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.secondary
                     )
                     Text(
-                        text = "Garrison Day Complete!",
+                        text = "Garrison Day Complete",
                         style = MaterialTheme.typography.headlineMedium
                     )
                 }
@@ -1095,7 +1088,7 @@ private fun EndOfDayDebriefCard(
 
             Spacer(modifier = Modifier.height(14.dp))
             Text(
-                text = "You experienced a complete garrison rhythm as a ${simState.selectedTrack.code} ${simState.selectedTrack.title}—from 06:00 accountability and paid morning PT to DFAC chow hall nutrition, motor pool/MOS operations, NCO career mentorship, and off-duty base life.",
+                text = "You walked through a standard day on post as a ${simState.selectedTrack.code} ${simState.selectedTrack.title}, from 06:00 PT and chow at the DFAC to motor pool work, NCO counseling, and off-duty time.",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurface
             )
@@ -1120,15 +1113,15 @@ private fun EndOfDayDebriefCard(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Top Strength Today: $strongestTrait",
+                            text = "Top Focus Today: $strongestTrait",
                             style = MaterialTheme.typography.titleSmall,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
                     }
                     Text(
-                        text = "• Activities Completed: ${simState.completedCount} of ${simState.chapters.size}\n" +
-                            "• Purpose & Benefit Pop-Ups Explored: ${simState.inspectedPopupIds.size} of ${simState.totalPopupCount}\n" +
-                            "• Key Takeaway: Structure builds momentum—free fitness, meals, housing, and mentorship free up your income and energy for long-term goals.",
+                        text = "• Stops Completed: ${simState.completedCount} of ${simState.chapters.size}\n" +
+                            "• Info Notes Read: ${simState.inspectedPopupIds.size} of ${simState.totalPopupCount}\n" +
+                            "• Takeaway: Having PT, meals, housing, and medical care built into the schedule leaves more of your paycheck and free time intact.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onPrimaryContainer
                     )
