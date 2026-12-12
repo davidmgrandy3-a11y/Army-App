@@ -41,9 +41,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -61,7 +59,6 @@ private data class SourceDocItem(
     val docType: String?,
     val sourceUrl: String?,
     val storagePath: String,
-    val checksumSha256: String,
     val sizeBytes: Long,
     val createdAt: String
 )
@@ -81,7 +78,7 @@ fun CreditsScreen(
         errorMessage = null
         try {
             docs = fetchPublicSourceDocs()
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             errorMessage = "Could not load online sources. Check your internet connection."
         } finally {
             isLoading = false
@@ -102,7 +99,7 @@ fun CreditsScreen(
                 )
             }
             Text(
-                text = "Credits & Sources",
+                text = "Sources & Credits",
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.weight(1f)
@@ -129,14 +126,14 @@ fun CreditsScreen(
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
-                            text = "Verified Source Hub",
+                            text = "Official Reference Archive",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
-                            text = "All official reference documents, citations, and source PDFs used in this app are published and SHA-256 verified in one central location.",
+                            text = "All pay tables, healthcare handbooks, education guides, and public source PDFs referenced in this app are kept in one place.",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
@@ -150,7 +147,7 @@ fun CreditsScreen(
                                 modifier = Modifier.size(18.dp)
                             )
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Open Source Hub Website")
+                            Text("Open Full Sources Website")
                         }
                     }
                 }
@@ -185,7 +182,7 @@ fun CreditsScreen(
             } else if (docs.isEmpty()) {
                 item {
                     Text(
-                        text = "No public source documents uploaded yet.",
+                        text = "No source documents published yet.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -227,19 +224,9 @@ fun CreditsScreen(
 
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
-                                text = "Uploaded: ${doc.createdAt.take(10)} • ${(doc.sizeBytes / 1024.0).let { String.format("%.1f KB", it) }}",
+                                text = "Added: ${doc.createdAt.take(10)} • ${(doc.sizeBytes / 1024.0).let { String.format("%.1f KB", it) }}",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-
-                            Spacer(modifier = Modifier.height(6.dp))
-                            Text(
-                                text = "SHA-256: ${doc.checksumSha256}",
-                                style = MaterialTheme.typography.labelSmall,
-                                fontFamily = FontFamily.Monospace,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
                             )
 
                             Spacer(modifier = Modifier.height(10.dp))
@@ -299,7 +286,6 @@ private suspend fun fetchPublicSourceDocs(): List<SourceDocItem> = withContext(D
                         docType = obj.optString("doc_type").takeIf { it.isNotBlank() && it != "null" },
                         sourceUrl = obj.optString("source_url").takeIf { it.isNotBlank() && it != "null" },
                         storagePath = obj.getString("storage_path"),
-                        checksumSha256 = obj.getString("checksum_sha256"),
                         sizeBytes = obj.optLong("size_bytes", 0L),
                         createdAt = obj.optString("created_at", "")
                     )
