@@ -95,7 +95,7 @@ data class ServiceGuideUiState(
     val compensationBreakdown: CompensationBreakdown
         get() {
             val grade = selectedPayGrade
-            val useBarracks = livesOnBaseBarracks && !hasDependents && !grade.isOfficer && grade.code in setOf("E-1", "E-3", "E-4")
+            val useBarracks = livesOnBaseBarracks && !hasDependents && !grade.isOfficer && grade.code in setOf("E-1", "E-2", "E-3", "E-4")
             val housingVal = when {
                 hasDependents -> grade.monthlyBahDependents
                 useBarracks -> (grade.monthlyBahSingle * 0.85).toInt() // Imputed zero-rent/utilities value
@@ -149,7 +149,7 @@ class ServiceGuideViewModel(
 
     fun selectPayGrade(grade: PayGradeOption) {
         _uiState.update { state ->
-            val canLiveInBarracks = !grade.isOfficer && grade.code in setOf("E-1", "E-3", "E-4")
+            val canLiveInBarracks = !grade.isOfficer && grade.code in setOf("E-1", "E-2", "E-3", "E-4")
             state.copy(
                 selectedPayGrade = grade,
                 livesOnBaseBarracks = if (canLiveInBarracks && !state.hasDependents) state.livesOnBaseBarracks else false
