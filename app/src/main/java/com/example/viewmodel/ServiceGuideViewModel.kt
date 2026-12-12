@@ -35,7 +35,6 @@ data class CompensationBreakdown(
 
     val estimatedAnnualCivilianEquivalent: Int
         get() {
-            // Tax-free allowances (housing + food) are worth roughly 1.22x in pre-tax civilian income
             val preTaxAllowanceBoost = ((monthlyHousingValue + monthlyFoodValue) * 0.22).toInt()
             return (totalMonthlyPackage + preTaxAllowanceBoost) * 12
         }
@@ -65,7 +64,8 @@ data class ServiceGuideUiState(
     // Benefits Tab
     val selectedCategory: BenefitCategory = BenefitCategory.ALL,
     val savedBenefitIds: Set<String> = emptySet(),
-    val selectedPayGrade: PayGradeOption = BenefitsAndLifeData.payGrades[2], // E-4 default
+    val selectedPayGrade: PayGradeOption = BenefitsAndLifeData.payGrades.firstOrNull { it.code == "E-4" }
+        ?: BenefitsAndLifeData.payGrades[3],
     val hasDependents: Boolean = false,
     val livesOnBaseBarracks: Boolean = true,
     val activeBenefitDetail: ArmyBenefit? = null,
@@ -95,14 +95,15 @@ data class ServiceGuideUiState(
     val compensationBreakdown: CompensationBreakdown
         get() {
             val grade = selectedPayGrade
-            val useBarracks = livesOnBaseBarracks && !hasDependents && !grade.isOfficer && grade.code in setOf("E-1", "E-2", "E-3", "E-4")
+            val useBarracks = livesOnBaseBarracks && !hasDependents && !grade.isOfficer &&
+                grade.code in setOf("E-1", "E-2", "E-3", "E-4")
             val housingVal = when {
                 hasDependents -> grade.monthlyBahDependents
-                useBarracks -> (grade.monthlyBahSingle * 0.85).toInt() // Imputed zero-rent/utilities value
+                useBarracks -> (grade.monthlyBahSingle * 0.85).toInt()
                 else -> grade.monthlyBahSingle
             }
             val healthcareVal = if (hasDependents) 1450 else 650
-            val tspAndEduVal = (grade.monthlyBasePay * 0.05).toInt() + 375 // 5% BRS match + $4,500/yr TA prorated
+            val tspAndEduVal = (grade.monthlyBasePay * 0.05).toInt() + 375
             return CompensationBreakdown(
                 monthlyBasePay = grade.monthlyBasePay,
                 monthlyHousingValue = housingVal,
@@ -125,7 +126,8 @@ class ServiceGuideViewModel(
         viewModelScope.launch {
             prefsRepository.userPrefsFlow.collect { prefs ->
                 val matchedGrade = BenefitsAndLifeData.payGrades.find { it.code == prefs.selectedPayGradeCode }
-                    ?: BenefitsAndLifeData.payGrades[2]
+                    ?: BenefitsAndLifeData.payGrades.firstOrNull { it.code == "E-4" }
+                    ?: BenefitsAndLifeData.payGrades[3]
                 val matchedTrack = MosTrack.entries.find { it.code == prefs.selectedMosCode }
                     ?: MosTrack.INFANTRY
                 _uiState.update { state ->
