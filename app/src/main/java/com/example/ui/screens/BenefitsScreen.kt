@@ -296,7 +296,7 @@ private fun CompensationEstimatorCard(
 ) {
     val breakdown = uiState.compensationBreakdown
     val grade = uiState.selectedPayGrade
-    val canChooseBarracks = !uiState.hasDependents && !grade.isOfficer && grade.code in setOf("E-1", "E-3", "E-4")
+    val canChooseBarracks = !uiState.hasDependents && !grade.isOfficer && grade.code in setOf("E-1", "E-2", "E-3", "E-4")
 
     Card(
         shape = MaterialTheme.shapes.large,
