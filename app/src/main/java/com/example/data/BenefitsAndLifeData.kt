@@ -17,8 +17,8 @@ object BenefitsAndLifeData {
             code = "E-1",
             title = "Private (Entry)",
             typicalYears = "< 1 yr",
-            monthlyBasePay = 2319,
-            monthlyBas = 466,
+            monthlyBasePay = 2407,
+            monthlyBas = 477,
             monthlyBahSingle = 1380,
             monthlyBahDependents = 1790
         ),
@@ -26,8 +26,8 @@ object BenefitsAndLifeData {
             code = "E-2",
             title = "Private Second Class",
             typicalYears = "1–2 yrs",
-            monthlyBasePay = 2697,
-            monthlyBas = 466,
+            monthlyBasePay = 2698,
+            monthlyBas = 477,
             monthlyBahSingle = 1480,
             monthlyBahDependents = 1920
         ),
@@ -35,8 +35,8 @@ object BenefitsAndLifeData {
             code = "E-3",
             title = "Private First Class",
             typicalYears = "1–2 yrs",
-            monthlyBasePay = 2733,
-            monthlyBas = 466,
+            monthlyBasePay = 2837,
+            monthlyBas = 477,
             monthlyBahSingle = 1480,
             monthlyBahDependents = 1920
         ),
@@ -44,17 +44,17 @@ object BenefitsAndLifeData {
             code = "E-4",
             title = "Specialist / Corporal",
             typicalYears = "2–4 yrs",
-            monthlyBasePay = 3098,
-            monthlyBas = 466,
+            monthlyBasePay = 3303,
+            monthlyBas = 477,
             monthlyBahSingle = 1560,
             monthlyBahDependents = 2010
         ),
         PayGradeOption(
             code = "E-5",
-            title = "Sergeant (NCO)",
+            title = "Sergeant",
             typicalYears = "4–6 yrs",
-            monthlyBasePay = 3592,
-            monthlyBas = 466,
+            monthlyBasePay = 3947,
+            monthlyBas = 477,
             monthlyBahSingle = 1760,
             monthlyBahDependents = 2190
         ),
@@ -62,17 +62,35 @@ object BenefitsAndLifeData {
             code = "E-6",
             title = "Staff Sergeant",
             typicalYears = "6–10 yrs",
-            monthlyBasePay = 4215,
-            monthlyBas = 466,
+            monthlyBasePay = 4613,
+            monthlyBas = 477,
             monthlyBahSingle = 1920,
             monthlyBahDependents = 2360
+        ),
+        PayGradeOption(
+            code = "E-7",
+            title = "Sergeant First Class",
+            typicalYears = "10–14 yrs",
+            monthlyBasePay = 5300,
+            monthlyBas = 477,
+            monthlyBahSingle = 2060,
+            monthlyBahDependents = 2520
+        ),
+        PayGradeOption(
+            code = "E-8",
+            title = "Master Sgt / First Sgt",
+            typicalYears = "14–18 yrs",
+            monthlyBasePay = 6247,
+            monthlyBas = 477,
+            monthlyBahSingle = 2210,
+            monthlyBahDependents = 2680
         ),
         PayGradeOption(
             code = "O-1",
             title = "Second Lieutenant",
             typicalYears = "< 2 yrs",
-            monthlyBasePay = 4000,
-            monthlyBas = 321,
+            monthlyBasePay = 4150,
+            monthlyBas = 328,
             monthlyBahSingle = 1860,
             monthlyBahDependents = 2280,
             isOfficer = true
@@ -81,14 +99,13 @@ object BenefitsAndLifeData {
             code = "O-3",
             title = "Captain",
             typicalYears = "4–6 yrs",
-            monthlyBasePay = 6820,
-            monthlyBas = 321,
+            monthlyBasePay = 7079,
+            monthlyBas = 328,
             monthlyBahSingle = 2280,
             monthlyBahDependents = 2690,
             isOfficer = true
         )
     )
-
     val benefits: List<ArmyBenefit> = listOf(
         ArmyBenefit(
             id = "base_pay",
