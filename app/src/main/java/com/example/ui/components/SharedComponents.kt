@@ -77,7 +77,10 @@ private val rotatedHeroDrawables: List<Int> by lazy {
         R.drawable.parachute,
         R.drawable.halo,
         R.drawable.wallclimb,
-        R.drawable.boots
+        R.drawable.boots,
+        R.drawable.aast_lift,
+        R.drawable.army_navy_game,
+        R.drawable.golden_knights
     ).shuffled()
 }
 
